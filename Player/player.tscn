@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cq32ytp3yuj0j"]
+
+[ext_resource type="Script" uid="uid://cbhj3nmp0styd" path="res://Player/player.gd" id="1_4ntmi"]
+[ext_resource type="Texture2D" uid="uid://ffmwm0sr351f" path="res://Assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_yellow_idle.png" id="1_l8h54"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hvfyp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_l8h54")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ntmi"]
+radius = 36.0
+height = 98.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1032691936]
+collision_mask = 2
+script = ExtResource("1_4ntmi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=290193978]
+sprite_frames = SubResource("SpriteFrames_hvfyp")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=21062171]
+visible = false
+position = Vector2(0, 19)
+shape = SubResource("CapsuleShape2D_4ntmi")

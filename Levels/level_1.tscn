@@ -1,0 +1,26 @@
+[gd_scene format=4 uid="uid://d3ibaxdrtl305"]
+
+[ext_resource type="Texture2D" uid="uid://dgj7ugk6b6bmn" path="res://Assets/kenney_new-platformer-pack-1.1/Sprites/Tiles/Default/terrain_grass_block.png" id="1_n0qsc"]
+[ext_resource type="PackedScene" uid="uid://cq32ytp3yuj0j" path="res://Player/player.tscn" id="2_dilhk"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dilhk"]
+texture = ExtResource("1_n0qsc")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_m6uo5"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 2
+sources/0 = SubResource("TileSetAtlasSource_dilhk")
+
+[node name="Level1" type="Node2D" unique_id=769976770]
+
+[node name="Terrain" type="Node" parent="." unique_id=277381386]
+
+[node name="Ground" type="TileMapLayer" parent="Terrain" unique_id=1400483038]
+tile_map_data = PackedByteArray("AAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_m6uo5")
+
+[node name="Player" parent="." unique_id=1032691936 instance=ExtResource("2_dilhk")]
+position = Vector2(195, 101)
